@@ -1,3 +1,6 @@
+#سهيلة
+
+
 data<-read.csv(file.choose())
 data
 summary(data)
@@ -26,6 +29,8 @@ data <- subset(data,Daily_Room_Rate!=0)
 write.csv(data,"Cleaned_Data",row.names = FALSE)
 data <-read.csv("Cleaned_Data")
 
+#روان
+
 
 install.packages("rpart")
 install.packages("rpart.piot")
@@ -51,6 +56,71 @@ prediction
 table(prediction,test_data$Canceled)  #بنقارن اجابتها بالاجابات الحقيقيى الصح اللي كنا شايلينها 
 accuracy<-(1195+69)/(1195+69+32+551)
 accuracy
+#عزة
+
+
+data<-read.csv(file.choose())
+data2<-scale(data[,c(2,3,4,7)])
+set.seed(42)
+wss<-sapply(1:10, function(k){
+  kmeans(data2,centers=k,nstart=25)$tot.withinss
+})
+plot(1:10,wss,type="b",pch=19,frame=FALSE,
+     xlab="numper of cluster (k)",
+     ylab="Total Within-Cluster Sum of Squares (WSS)",
+     main="Elbow Method for Optimal k")
+Data<-kmeans(data2,centers = 4)
+Data$size
+Data$centers
+--------------------------------------------------------------------------------
+library(cluster)
+clusplot(data2, Data$cluster,
+         color = TRUE, shade = FALSE,
+         labels = 4, lines = 0,
+         cex = 0.5,
+         main = "Cluster Plot (K-Means)")
+
+-------------------------------------------------------------------------------
+plot(data[, 2], data[, 7],
+     col = Data$cluster,
+     pch = 19, cex = 0.6,
+     xlab = names(data)[2],
+     ylab = names(data)[7],
+     main = "K-Means Clusters")
+
+legend("topright",
+       legend = paste("Cluster", 1:length(Data$size)),
+       col = 1:length(Data$size),
+       pch = 19, cex = 0.8)
+--------------------------------------------------------------------------------
+library(shiny)
+
+ui <- fluidPage(
+  titlePanel("البيانات بعد التنظيف"),
+  tableOutput("my_table"),
+  plotOutput("my_plot")
+  
+)
+server <- function(input, output) {
+  output$my_plot <- renderPlot({
+    plot(
+      x = data$Booking_Lead_Days,
+      y = data$Daily_Room_Rate,
+      pch = 19,
+      cex = 0.6,
+      col = "steelblue",
+      xlab = "Booking Lead Days",
+      ylab = "Daily Room Rate",
+      main = "Booking Lead Days vs Daily Room Rate"
+    )
+  })
+  
+  output$my_table <- renderTable({
+    data
+  })
+
+}
+shinyApp(ui = ui, server = server)
 
 
 
