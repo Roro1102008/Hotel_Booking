@@ -168,7 +168,33 @@ barplot(hotel_cancel,
         legend=c("not canceled","canceled"),
         beside =TRUE)
 
+# زينة
+df <- read.csv("hotel_bookings.csv")
 
+names(df)
+str(df)
+sum(is.na(df$Booking_Lead_Days))
+
+boxplot(df$Booking_Lead_Days,
+        main = "Lead Time",
+        xlab = "Days",
+        ylab = "Bookings")
+
+outlier <- boxplot(df$Booking_Lead_Days)$out
+outlier
+length(outlier)
+
+df[which(df$Booking_Lead_Days %in% outlier), ]
+
+hist(df$Booking_Lead_Days, breaks = 50,
+     col = "lightblue", border = "white",
+     main = "Lead Time Distribution",
+     xlab = "Days before arrival",
+     ylab = "Number of bookings")
+
+clean <- read.csv("Cleaned_Data.csv")
+outlier_clean <- boxplot(clean$Booking_Lead_Days)$out
+length(outlier_clean)
 
 
 
