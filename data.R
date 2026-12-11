@@ -152,6 +152,21 @@ plot(data$Weekday_Nights,
   )
 
 
+#خديجه
+
+cleaned_data<-read.csv("Cleaned_Data")
+dim(cleaned_data)
+str(cleaned_data)
+summary(cleaned_data)
+hotel_cancel<-table(cleaned_data$Canceled,cleaned_data$Hotel_Type)
+hotel_cancel
+barplot(hotel_cancel,
+        main = "Hotel booking vs canceling",
+        xlab="hotel type",
+        ylab="number of booking",
+        col=c("green","red"),
+        legend=c("not canceled","canceled"),
+        beside =TRUE)
 
 
 
