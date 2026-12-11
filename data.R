@@ -123,6 +123,38 @@ server <- function(input, output) {
 shinyApp(ui = ui, server = server)
 
 
+#سچى
+
+
+data <- read.csv("Cleaned_Data.csv")
+View (data)
+colnames(data)
+
+summary(data$Daily_Room_Rate)
+hist(data$Daily_Room_Rate,
+     col="pink",
+     border = "darkgray",
+     main ="ADR Histogram",
+     xlab = "Daily room rate",
+     ylab = "Num of bookings"
+       )
+
+
+
+summary(data$Weekday_Nights)
+summary (data$Weekend_Nights)
+plot(data$Weekday_Nights,
+     data$Weekend_Nights,
+  xlab = "Weekday Nights",ylab ="Weekend Nights",
+     main = "Weekdays vs Weekend Nights",
+  col = "hotpink",
+  pch= 19
+  )
+
+
+
+
+
 
 
 
