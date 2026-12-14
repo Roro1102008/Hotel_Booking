@@ -5,16 +5,6 @@ shinyServer(
       req(input$csv_file)
       read.csv(input$csv_file$datapath, stringsAsFactors = FALSE)
     })
-    output$column_selector <- renderUI({
-      df <- data()
-      num_cols <- names(df)[sapply(df, is.numeric)]
-      
-      if (length(num_cols) == 0) {
-        helpText("No numeric columns found in this CSV.")
-      } else {
-        selectInput("target_col", "Choose a numeric column to analyze:", choices = num_cols)
-      }
-    })
     output$data <- renderTable({
       data()
     })
