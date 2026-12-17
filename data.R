@@ -179,7 +179,7 @@ sum(is.na(df$Booking_Lead_Days))
 
 sum(duplicated(df))
 df <- unique(df)
-par(mfrow=c(2,2))
+#par(mfrow=c(2,2))
 outliers <- boxplot(df$Booking_Lead_Days, plot =FALSE )$out
 length(outliers)
 round(length(outliers) / nrow(df) * 100, 2)
