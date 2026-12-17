@@ -180,12 +180,12 @@ sum(is.na(df$Booking_Lead_Days))
 sum(duplicated(df))
 df <- unique(df)
 #par(mfrow=c(2,2))
-outliers <- boxplot(df$Booking_Lead_Days, plot = TRUE,
+outliers <- boxplot(df$Booking_Lead_Days, plot = FALSE,
                     main="Unique booking")$out
 length(outliers)
 round(length(outliers) / nrow(df) * 100, 2)
-boxplot(df$Booking_Lead_Days,plot = FALSE,
-        main = "Lead Time (Deduplicated Data)",
+boxplot(df$Booking_Lead_Days,plot = TRUE,
+        main = "Lead Time (Unique Data)",
         ylab = "Days before arrival")
 
 boxplot(Booking_Lead_Days ~ Canceled, data = df,
