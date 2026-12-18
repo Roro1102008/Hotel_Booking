@@ -105,6 +105,8 @@ server<-shinyServer(function(input,output){
     output$ch1_out <- renderPlot({data <- cleaned_data()
     hotel_cancel<-table(data$Canceled,data$Hotel_Type)
     hotel_cancel
+     cancel_percent<-prop.table(hotel_cancel,margin=2)*100
+       round(cancel_percent,1)                           
     barplot(hotel_cancel,
             main = "Hotel booking vs canceling",
             xlab="hotel type",
