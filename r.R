@@ -117,14 +117,18 @@ str(cleaned_data)
 summary(cleaned_data)
 hotel_cancel<-table(cleaned_data$Canceled,cleaned_data$Hotel_Type)
 hotel_cancel
-barplot(hotel_cancel,
+cancel_percent<-round(prop.table(hotel_cancel,margin=2)*100,1)
+cancel_percent 
+bp<-barplot(hotel_cancel,
         main = "Hotel booking vs canceling",
         xlab="hotel type",
         ylab="number of booking",
         col=c("green","red"),
         legend=c("not canceled","canceled"),
-        beside =TRUE)
-
+        beside =TRUE,
+        ylim=c(0,4500)
+           )
+text(bp,hotel_cancel,labels=c("62.5%","37.5%","73.2%","26.8%"),pos=3)
 ################################################################################
 
 # زينة
