@@ -114,6 +114,13 @@ plot(cleaned_data$Weekday_Nights,
      pch= 19
 )
 
+boxplot(data$Daily_Room_Rate~data$Hotel_Type,
+        main = "Daily room rates in different hotels",
+       xlab = "Hotel type",
+       ylab = "Daily room rate",
+        col = "pink"
+)
+
 ################################################################################
 
 #خديجه
