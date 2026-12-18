@@ -22,30 +22,36 @@ cleaned_data <-read.csv("Cleaned_Data")
 ################################################################################
 
 #روان
-
-install.packages("rpart")
-install.packages("rpart.piot")
-install.packages("readxl")
+# install.packages("rpart")
+# install.packages("rpart.plot")
 library(rpart)
 library(rpart.plot)
-library(readxl)
 
-View(cleaned_data)
-new_data<-rpart(Canceled~.,data =cleaned_data,minsplit=3)
-rpart.plot(new_data)
-# training & testing  عشان نشوف الشجرة فهمت البيانات ولا لا
+#cleaned_data <- read.csv(file.choose())
+#View(cleaned_data)
+# تحويل عمود Canceled إلى factor لضمان إن الشجرة تشتغل Classification
+cleaned_data$Canceled <- as.factor(cleaned_data$Canceled)
+
+# training & testing - عشان نشوف الشجرة فهمت البيانات ولا لا
 set.seed(123)
-n<-nrow(cleaned_data)
-train_index<-sample(1:n,size = 0.7*n)
-train_data<-cleaned_data[train_index,]
-test_data<-cleaned_data[-train_index,]
-train_tree<-rpart(Canceled~.,train_data,minsplit=3)
-rpart.plot(train_tree)
-#بندي للشجرة صفوف الاختبار من غير اجابات 
-prediction<-predict(train_tree,test_data,type = "class")
-prediction
-ac<-table(prediction,test_data$Canceled)  #بنقارن اجابتها بالاجابات الحقيقيى الصح اللي كنا شايلينها 
-accuracy<-(sum(diag(ac)))/(sum(ac))
+n <- nrow(cleaned_data)
+train_index <- sample(1:n, size = 0.7 * n)
+train_data <- cleaned_data[train_index, ]
+test_data <- cleaned_data[-train_index, ]
+
+# بناء ورسم شجرة القرار على بيانات التدريب
+train_tree <- rpart(Canceled ~ ., data = train_data, minsplit = 3)
+rpart.plot(train_tree,nn=TRUE)
+
+# بندي للشجرة صفوف الاختبار من غير إجابات
+prediction <- predict(train_tree, test_data, type = "class")
+#prediction
+# عرض الـ Confusion Matrix
+ac <- table(prediction, test_data$Canceled)
+ac
+
+# حساب الدقة (Accuracy)
+accuracy <- sum(diag(ac)) / sum(ac)
 accuracy
 
 ################################################################################
